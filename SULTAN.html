@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SULTAN — Series Bible</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A84C;
+  --gold2:#E8C96A;
+  --dark:#0D0D14;
+  --dark2:#14141F;
+  --dark3:#1C1C2E;
+  --white:#F5F0E8;
+  --muted:rgba(245,240,232,0.55);
+  --border:rgba(201,168,76,0.2);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'IBM Plex Sans Arabic',sans-serif;
+  background:var(--dark);
+  color:var(--white);
+  line-height:1.7;
+  font-size:16px;
+}
+
+/* ── COVER ── */
+.cover{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:60px 24px 80px;
+  position:relative;
+  overflow:hidden;
+}
+.cover-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1578895101408-1a36b834405b?w=1200&q=80') center/cover;
+  opacity:0.18;
+}
+.cover-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,var(--dark) 0%,transparent 30%,transparent 70%,var(--dark) 100%);
+}
+.cover-content{position:relative;z-index:1;max-width:500px;}
+.cover-eyebrow{
+  font-size:12px;letter-spacing:5px;color:var(--gold);
+  font-weight:500;margin-bottom:24px;text-transform:uppercase;
+}
+.cover-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(64px,18vw,120px);
+  font-weight:900;color:var(--gold);
+  letter-spacing:12px;line-height:1;
+  text-shadow:0 0 60px rgba(201,168,76,0.35);
+  margin-bottom:12px;
+}
+.cover-arabic{
+  font-size:clamp(22px,6vw,40px);
+  font-weight:300;color:var(--white);
+  letter-spacing:6px;margin-bottom:28px;
+}
+.cover-divider{
+  width:60px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:0 auto 24px;
+}
+.cover-sub{
+  font-size:14px;color:var(--muted);
+  letter-spacing:2px;font-weight:400;
+  margin-bottom:32px;
+}
+.cover-author{
+  font-size:15px;color:var(--white);
+  font-weight:500;margin-bottom:6px;
+}
+.cover-author span{color:var(--gold);}
+.cover-badges{
+  display:flex;gap:10px;justify-content:center;
+  flex-wrap:wrap;margin-top:28px;
+}
+.badge{
+  padding:6px 16px;
+  border:1px solid rgba(201,168,76,0.4);
+  font-size:12px;letter-spacing:2px;
+  color:var(--gold);font-weight:500;
+}
+
+/* ── SCROLL HINT ── */
+.scroll-hint{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--muted);font-size:12px;letter-spacing:2px;
+  animation:bounce 2s infinite;
+}
+.scroll-hint svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:2;}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* ── SECTION ── */
+section{
+  padding:60px 20px;
+  max-width:680px;
+  margin:0 auto;
+}
+.section-label{
+  font-size:11px;letter-spacing:5px;color:var(--gold);
+  text-transform:uppercase;font-weight:600;
+  margin-bottom:10px;
+  display:flex;align-items:center;gap:10px;
+}
+.section-label::before{content:'';width:28px;height:1px;background:var(--gold);}
+h2{
+  font-size:clamp(22px,6vw,34px);
+  font-weight:700;color:var(--white);
+  margin-bottom:6px;line-height:1.3;
+}
+h2 span{color:var(--gold);}
+.section-rule{
+  width:40px;height:2px;background:var(--gold);
+  margin:14px 0 28px;
+}
+
+/* ── INFO TABLE ── */
+.info-table{width:100%;border-collapse:collapse;}
+.info-table tr{border-bottom:1px solid var(--border);}
+.info-table tr:last-child{border-bottom:none;}
+.info-table td{padding:14px 0;vertical-align:top;}
+.info-table td:first-child{
+  color:var(--gold);font-size:12px;font-weight:600;
+  letter-spacing:1px;width:42%;padding-left:0;
+}
+.info-table td:last-child{
+  color:var(--white);font-size:14px;font-weight:400;
+  text-align:left;
+}
+.info-table .hl{color:var(--gold2);font-weight:700;font-size:15px;}
+
+/* ── CARDS ── */
+.card-grid{display:flex;flex-direction:column;gap:12px;}
+.card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  border-right:3px solid var(--gold);
+  padding:18px 16px;
+}
+.card-title{
+  font-size:16px;font-weight:700;
+  color:var(--gold);margin-bottom:6px;
+}
+.card-sub{font-size:12px;color:var(--muted);margin-bottom:8px;letter-spacing:1px;}
+.card-text{font-size:14px;color:rgba(245,240,232,0.75);line-height:1.7;}
+
+/* ── AUDIENCE RINGS ── */
+.rings-wrap{
+  display:flex;flex-direction:column;gap:12px;
+  margin-bottom:24px;
+}
+.ring-row{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 16px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,0.02);
+}
+.ring-icon{
+  width:44px;height:44px;border-radius:50%;
+  border:1.5px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+  background:rgba(201,168,76,0.08);
+}
+.ring-info{}
+.ring-label{font-size:12px;color:var(--gold);font-weight:600;letter-spacing:1px;}
+.ring-val{font-size:14px;color:var(--white);font-weight:500;}
+
+/* ── EPISODE CARDS ── */
+.ep-card{
+  background:var(--dark2);
+  border:1px solid var(--border);
+  margin-bottom:16px;
+  overflow:hidden;
+}
+.ep-header{
+  background:var(--dark3);
+  padding:16px 18px;
+  display:flex;align-items:center;gap:14px;
+  border-bottom:1px solid var(--border);
+}
+.ep-num-badge{
+  background:var(--gold);color:var(--dark);
+  font-size:12px;font-weight:700;
+  padding:4px 10px;flex-shrink:0;
+  letter-spacing:1px;
+}
+.ep-title-text{font-size:18px;font-weight:700;color:var(--white);}
+.ep-body{padding:18px;}
+.ep-lesson{
+  background:rgba(201,168,76,0.08);
+  border-right:3px solid var(--gold);
+  padding:12px 14px;margin-bottom:16px;
+}
+.ep-lesson-label{font-size:11px;color:var(--gold);letter-spacing:2px;margin-bottom:4px;font-weight:600;}
+.ep-lesson-text{font-size:14px;color:var(--white);font-weight:600;line-height:1.5;}
+
+.scene{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid rgba(201,168,76,0.1);}
+.scene:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.scene-name{
+  font-size:11px;color:var(--gold);letter-spacing:3px;
+  font-weight:600;margin-bottom:8px;text-transform:uppercase;
+}
+.scene-desc{font-size:14px;color:rgba(245,240,232,0.72);line-height:1.75;margin-bottom:8px;}
+.dialogue{
+  font-size:14px;color:rgba(245,240,232,0.55);
+  font-style:italic;
+  padding:10px 14px;
+  border-right:2px solid rgba(201,168,76,0.35);
+  background:rgba(0,0,0,0.2);
+  margin:6px 0;
+  line-height:1.6;
+}
+.dialogue::before{content:'"';color:var(--gold);}
+.dialogue::after{content:'"';color:var(--gold);}
+
+/* ── STATS ── */
+.stats-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+  margin:24px 0;
+  border:1px solid var(--border);
+}
+.stat{
+  background:var(--dark2);
+  padding:24px 12px;text-align:center;
+}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:40px;font-weight:900;color:var(--gold);
+  line-height:1;margin-bottom:8px;
+}
+.stat-label{font-size:13px;color:var(--muted);font-weight:500;}
+
+/* ── MKT GRID ── */
+.mkt-grid{display:flex;flex-direction:column;gap:10px;}
+.mkt-row{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:14px 0;border-bottom:1px solid var(--border);
+}
+.mkt-row:last-child{border-bottom:none;}
+.mkt-icon{font-size:22px;flex-shrink:0;margin-top:2px;}
+.mkt-info{}
+.mkt-title{font-size:15px;font-weight:700;color:var(--gold);margin-bottom:4px;}
+.mkt-text{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* ── CLOSING ── */
+.closing{
+  min-height:60vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:60px 24px;
+  position:relative;overflow:hidden;
+}
+.closing-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80') center/cover;
+  opacity:0.1;
+}
+.closing-overlay{position:absolute;inset:0;background:var(--dark);opacity:0.7;}
+.closing-content{position:relative;z-index:1;}
+.closing-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(52px,14vw,90px);
+  font-weight:900;color:var(--gold);
+  letter-spacing:10px;
+  text-shadow:0 0 80px rgba(201,168,76,0.4);
+  margin-bottom:16px;
+}
+.closing-sub{font-size:16px;color:var(--muted);font-weight:400;letter-spacing:1px;max-width:360px;line-height:1.7;}
+.closing-s2{
+  margin-top:32px;padding:12px 32px;
+  border:1px solid var(--gold);
+  font-size:13px;letter-spacing:3px;color:var(--gold);
+  font-weight:600;display:inline-block;
+}
+
+/* ── DIVIDER ── */
+.divider{
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:0 20px;
+  opacity:0.3;
+}
+
+/* ── EP OVERVIEW ── */
+.ep-overview{
+  display:flex;flex-direction:column;gap:8px;
+  margin-bottom:32px;
+}
+.ep-mini{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;
+  background:rgba(255,255,255,0.02);
+  border:1px solid var(--border);
+  border-right:3px solid rgba(201,168,76,0.3);
+}
+.ep-mini-num{
+  color:var(--gold);font-size:12px;font-weight:700;
+  letter-spacing:1px;flex-shrink:0;min-width:64px;
+}
+.ep-mini-title{font-size:15px;font-weight:600;color:var(--white);flex:1;}
+.ep-mini-lesson{font-size:12px;color:var(--muted);text-align:left;max-width:180px;}
+
+/* ── CHAR GRID ── */
+.char-list{display:flex;flex-direction:column;gap:12px;}
+.char-item{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:16px;background:rgba(255,255,255,0.02);
+  border:1px solid var(--border);
+}
+.char-emoji{
+  font-size:24px;flex-shrink:0;
+  width:44px;height:44px;
+  display:flex;align-items:center;justify-content:center;
+  border:1.5px solid var(--gold);
+  background:rgba(201,168,76,0.07);
+}
+.char-info{}
+.char-name{font-size:17px;font-weight:700;color:var(--gold);margin-bottom:2px;}
+.char-role{font-size:11px;color:var(--muted);letter-spacing:2px;margin-bottom:6px;font-weight:500;}
+.char-desc{font-size:13px;color:rgba(245,240,232,0.7);line-height:1.6;}
+
+/* ── TOP NAV ── */
+.top-nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(13,13,20,0.95);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-brand{
+  font-family:'Playfair Display',serif;
+  font-size:20px;font-weight:900;color:var(--gold);
+  letter-spacing:4px;
+}
+.nav-sub{font-size:11px;color:var(--muted);letter-spacing:2px;}
+
+/* ── BACK TO TOP ── */
+.back-top{
+  display:block;
+  text-align:center;
+  padding:20px;
+  color:var(--gold);
+  font-size:13px;letter-spacing:3px;
+  cursor:pointer;
+  border-top:1px solid var(--border);
+}
+/* ── FRIENDS SCENES ── */
+.location-tag{display:inline-block;font-size:11px;letter-spacing:2px;color:var(--muted);background:rgba(255,255,255,0.04);border:1px solid var(--border);padding:4px 10px;margin-bottom:12px;}
+.tension{background:rgba(220,80,80,0.07);border:1px solid rgba(220,80,80,0.2);border-right:3px solid #DC5050;padding:12px 14px;margin:10px 0;}
+.tension-label{font-size:10px;color:#DC8080;letter-spacing:3px;font-weight:700;margin-bottom:5px;text-transform:uppercase;}
+.tension-text{font-size:13px;color:rgba(245,240,232,0.75);line-height:1.7;}
+.reveal{background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.25);border-right:3px solid var(--gold);padding:12px 14px;margin:10px 0;}
+.reveal-label{font-size:10px;color:var(--gold);letter-spacing:3px;font-weight:700;margin-bottom:5px;text-transform:uppercase;}
+.reveal-text{font-size:13px;color:rgba(245,240,232,0.8);line-height:1.7;}
+.sp{font-size:11px;font-weight:700;letter-spacing:1px;margin:8px 0 3px;text-transform:uppercase;}
+.sp-sultan{color:#C9A84C;}.sp-jordan{color:#80AADD;}.sp-minjun{color:#DD8080;}.sp-alexei{color:#B088DD;}.sp-hessa{color:#E8A0B0;}.sp-saad{color:#80C8A0;}.sp-faraj{color:#888;}
+.friends-tag{display:inline-block;padding:3px 10px;font-size:10px;letter-spacing:2px;color:var(--dark);background:var(--gold);font-weight:700;margin-bottom:10px;}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="top-nav">
+  <div class="nav-brand">SULTAN</div>
+  <div class="nav-sub">Series Bible · S01</div>
+</nav>
+
+<!-- ══════════════ COVER ══════════════ -->
+<div class="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-overlay"></div>
+  <div class="cover-content">
+    <div class="cover-eyebrow">Series Bible · الموسم الأول</div>
+    <div class="cover-title">SULTAN</div>
+    <div class="cover-arabic">سـلـطـان</div>
+    <div class="cover-divider"></div>
+    <div class="cover-sub">دراما تجارية سعودية بطراز عالمي</div>
+    <div class="cover-author">للكاتب: <span>عادل الرسلاني</span></div>
+    <div class="cover-badges">
+      <div class="badge">شاهد</div>
+      <div class="badge">Netflix</div>
+      <div class="badge">OSN+</div>
+      <div class="badge">STC TV</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>اسحب للأسفل</span>
+    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════ IDENTITY ══════════════ -->
+<section>
+  <div class="section-label">هوية المسلسل</div>
+  <h2>هوية <span>SULTAN</span></h2>
+  <div class="section-rule"></div>
+  <table class="info-table">
+    <tr><td>الاسم</td><td class="hl">SULTAN / سلطان</td></tr>
+    <tr><td>النوع</td><td>دراما تجارية — Business Drama / Thriller</td></tr>
+    <tr><td>عدد الحلقات</td><td class="hl">١٢ حلقة × ٦٠ دقيقة</td></tr>
+    <tr><td>اللغة</td><td>العربية السعودية مع مشاهد إنجليزية</td></tr>
+    <tr><td>المنصات</td><td class="hl">شاهد · Netflix · OSN+ · STC TV</td></tr>
+    <tr><td>مواقع التصوير</td><td>الرياض · الدرعية · سان فرانسيسكو</td></tr>
+    <tr><td>جودة الإنتاج</td><td class="hl">4K سينمائي — Netflix Standards</td></tr>
+    <tr><td>المرجعية العالمية</td><td>Succession + Reborn Rich بنكهة سعودية</td></tr>
+  </table>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════ LOGLINE ══════════════ -->
+<section>
+  <div class="section-label">الفكرة المحورية</div>
+  <h2>الـ<span>Logline</span></h2>
+  <div class="section-rule"></div>
+  <div class="card" style="background:rgba(201,168,76,0.06);border-color:var(--gold);">
+    <div class="card-text" style="font-size:16px;font-weight:500;color:var(--white);line-height:1.8;">
+      وارث <strong style="color:var(--gold)">٧٠ مليار ريال</strong> يدخل شركته كموظف بسيط — ليكتشفها من الأسفل إلى الأعلى، ويكشف الفساد الخفي، ويحقق أحلام والده المتوفى.
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════ AUDIENCE ══════════════ -->
+<section>
+  <div class="section-label">الجمهور</div>
+  <h2>الفئة <span>المستهدفة</span></h2>
+  <div class="section-rule"></div>
+  <div class="rings-wrap">
+    <div class="ring-row"><div class="ring-icon">🎯</div><div class="ring-info"><div class="ring-label">الفئة العمرية</div><div class="ring-val">١٦ — ٦٠ سنة</div></div></div>
+    <div class="ring-row"><div class="ring-icon">⭐</div><div class="ring-info"><div class="ring-label">الجمهور الأساسي</div><div class="ring-val">الشباب الطموح ٢٠ — ٣٥</div></div></div>
+    <div class="ring-row"><div class="ring-icon">💼</div><div class="ring-info"><div class="ring-label">الجمهور الثانوي</div><div class="ring-val">رجال الأعمال والمدراء ٣٥ — ٦٠</div></div></div>
+    <div class="ring-row"><div class="ring-icon">🌍</div><div class="ring-info"><div class="ring-label">النطاق الجغرافي</div><div class="ring-val">السعودية ← الخليج ← العالم العربي</div></div></div>
+    <div class="ring-row"><div class="ring-icon">💡</div><div class="ring-info"><div class="ring-label">الاهتمامات</div><div class="ring-val">ريادة أعمال · استثمار · تطوير ذاتي</div></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════ CHARACTERS ══════════════ -->
+<section>
+  <div class="section-label">الشخصيات</div>
+  <h2>الشخصيات <span>الرئيسية</span></h2>
+  <div class="section-rule"></div>
+  <div class="char-list">
+    <div class="char-item"><div class="char-emoji">👑</div><div class="char-info"><div class="char-name">سلطان</div><div class="char-role">البطل</div><div class="char-desc">وسيم، هادئ، رياضي. يقرأ الناس من أول نظرة ولا يُظهر ذلك. غضبه يتحول إلى خطة. دفتر صغير دائماً معه.</div></div></div>
+    <div class="char-item"><div class="char-emoji">🌹</div><div class="char-info"><div class="char-name">حصة</div><div class="char-role">الأم المتبنية</div><div class="char-desc">قوية بصمت. حملت سر التبني لسنوات. عاطفتها تظهر في الأفعال لا الكلام.</div></div></div>
+    <div class="char-item"><div class="char-emoji">⚖️</div><div class="char-info"><div class="char-name">سعد</div><div class="char-role">المحامي — الحليف الوحيد</div><div class="char-desc">ذكاء قانوني حاد. وفاء لا حدود له لسلمان ولسلطان. الذراع اليمين.</div></div></div>
+    <div class="char-item"><div class="char-emoji">🎭</div><div class="char-info"><div class="char-name">فراج</div><div class="char-role">المدير التنفيذي — الخصم</div><div class="char-desc">يبتسم دائماً لكن خلف الابتسامة حسابات. تمكّن من الشركة بعد وفاة سلمان.</div></div></div>
+    <div class="char-item"><div class="char-emoji">📊</div><div class="char-info"><div class="char-name">يوسف</div><div class="char-role">مدير الاستثمار</div><div class="char-desc">نظيف وقلبه على الشركة. أول من يلاحظ أن سلطان غير عادي. أستاذ وتلميذ معكوسان.</div></div></div>
+  </div>
+
+  <div style="margin-top:28px;">
+    <div class="section-label" style="margin-bottom:10px;">الأصدقاء الثلاثة — عيون سلطان داخل الشركة</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.7;">يدخلون كمستشارين خارجيين بتوقيع حصة — لا أحد يعرف علاقتهم بسلطان</div>
+    <div class="char-list">
+      <div class="char-item" style="border-right:3px solid #80AADD;">
+        <div class="char-emoji" style="border-color:#80AADD;font-size:20px;">🇺🇸</div>
+        <div class="char-info">
+          <div class="char-name" style="color:#80AADD;">Jordan Mitchell</div>
+          <div class="char-role">أمريكي — خبير استثمار وصناديق · قسم الاستثمار</div>
+          <div class="char-desc">تعرف على سلطان في Stanford Business Forum. سبق وأسس شركتين في وادي السيليكون قبل الثلاثين — يقرأ الفرص الاستثمارية كما يقرأ الناس. يعمل بجانب يوسف مباشرة.</div>
+        </div>
+      </div>
+      <div class="char-item" style="border-right:3px solid #DD8080;">
+        <div class="char-emoji" style="border-color:#DD8080;font-size:20px;">🇰🇷</div>
+        <div class="char-info">
+          <div class="char-name" style="color:#DD8080;">Min-jun Lee</div>
+          <div class="char-role">كوري — خبير تحول رقمي وعمليات · قسم التقنية</div>
+          <div class="char-desc">التقى سلطان في Hackathon بسان فرانسيسكو. هادئ، دقيق، يرى ما لا يراه الآخرون في الأنظمة. يكتشف ثغرات مخفية مبنية عن عمد.</div>
+        </div>
+      </div>
+      <div class="char-item" style="border-right:3px solid #B088DD;">
+        <div class="char-emoji" style="border-color:#B088DD;font-size:20px;">🇷🇺</div>
+        <div class="char-info">
+          <div class="char-name" style="color:#B088DD;">Alexei Volkov</div>
+          <div class="char-role">روسي — خبير مالي وتدقيق · قسم المالية</div>
+          <div class="char-desc">صديق جامعي من هارفرد. صارم، مباشر، لا يؤمن بالمجاملة. يفتح الأرقام كالجراح — ويكتشف ٤٨ مليون ريال مدفوعات سرية.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════ EP OVERVIEW ══════════════ -->
+<section>
+  <div class="section-label">الحلقات</div>
+  <h2>خريطة <span>الحلقات</span></h2>
+  <div class="section-rule"></div>
+  <div class="ep-overview">
+    <div class="ep-mini"><div class="ep-mini-num">ح ١</div><div class="ep-mini-title">الجذور</div><div class="ep-mini-lesson">التحقق من السوق</div></div>
+    <div class="ep-mini"><div class="ep-mini-num">ح ٢</div><div class="ep-mini-title">الوصية</div><div class="ep-mini-lesson">الميراث مسؤولية</div></div>
+    <div class="ep-mini"><div class="ep-mini-num">ح ٣</div><div class="ep-mini-title">الإلهام</div><div class="ep-mini-lesson">افهم قبل ما تقود</div></div>
+    <div class="ep-mini"><div class="ep-mini-num">ح ٤</div><div class="ep-mini-title">الصفر</div><div class="ep-mini-lesson">ثقافة الشركة</div></div>
+    <div class="ep-mini"><div class="ep-mini-num">ح ٥</div><div class="ep-mini-title">الجروح الخفية</div><div class="ep-mini-lesson">المحسوبية والكفاءة</div></div>
+    <div class="ep-mini"><div class="ep-mini-num">ح ٦</div><div class="ep-mini-title">الاستثمار</div><div class="ep-mini-lesson">تقييم الاستثمار</div></div>
+    <div class="ep-mini"><div class="ep-mini-num">ح ٧</div><div class="ep-mini-title">المقاومة</div><div class="ep-mini-lesson">Storytelling</div></div>
+    <div class="ep-mini"><div class="ep-mini-num">ح ٨</div><div class="ep-mini-title">الستارت آب</div><div class="ep-mini-lesson">كراج والمبادرات</div></div>
+    <div class="ep-mini"><div class="ep-mini-num">ح ٩</div><div class="ep-mini-title">الأقنعة</div><div class="ep-mini-lesson">أنواع المستثمرين</div></div>
+    <div class="ep-mini"><div class="ep-mini-num">ح ١٠</div><div class="ep-mini-title">الإعداد</div><div class="ep-mini-lesson">إعادة الهيكلة</div></div>
+    <div class="ep-mini"><div class="ep-mini-num">ح ١١</div><div class="ep-mini-title">العاصفة</div><div class="ep-mini-lesson">القائد vs المتسلط</div></div>
+    <div class="ep-mini"><div class="ep-mini-num">ح ١٢</div><div class="ep-mini-title">سلطان</div><div class="ep-mini-lesson">الناس الصح</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════ EPISODES DETAIL ══════════════ -->
+<section>
+  <div class="section-label">تفاصيل الحلقات</div>
+  <h2>الحلقات <span>كاملة</span></h2>
+  <div class="section-rule"></div>
+
+  <!-- EP 1 -->
+  <div class="ep-card">
+    <div class="ep-header">
+      <div class="ep-num-badge">ح ١</div>
+      <div class="ep-title-text">الجذور</div>
+    </div>
+    <div class="ep-body">
+      <div class="ep-lesson">
+        <div class="ep-lesson-label">💡 الدرس التجاري</div>
+        <div class="ep-lesson-text">التحقق من السوق قبل بناء المنتج — Product-Market Fit</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">المشهد الافتتاحي</div>
+        <div class="scene-desc">شاشة سوداء. صوت قرآن من بعيد. ثم صوت تكسر زجاج وصراخ — حادث السيارة قبل ٢٨ سنة. ثم صمت تام.</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">الرياض — الحاضر</div>
+        <div class="scene-desc">سلطان على سطح ناطحة سحاب بالرياض بالليل، يشوف المدينة، دفتره بيده.</div>
+        <div class="dialogue">كل شي اللي تشوفه الحين — مو لي</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">سان فرانسيسكو — الفشل الأول</div>
+        <div class="scene-desc">سلطان يعرض مشروعه الأول أمام مستثمرين في Silicon Valley — يُرفض. يخرج، يجلس على الرصيف، يفتح دفتره.</div>
+        <div class="dialogue">فكرتك ممتازة لكن ما عندك سوق واضح وما عندك دليل أن أحد يدفع لهذا</div>
+        <div class="dialogue">الخطأ الأول — بنيت حل بدون ما أفهم المشكلة</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">النجاح ثم الاتصال</div>
+        <div class="scene-desc">٦ أشهر بعدها. المستثمر يمد يده. سلطان يحتفل وحده — ثم رنة جوال من حصة.</div>
+        <div class="dialogue">أمي — خلص، نجحت</div>
+        <div class="dialogue">مبروك يا ولدي — ولكن عندي لك خبر محزن. والدك توفى. تعال الرياض</div>
+        <div class="dialogue">متى؟ — من أسبوع</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EP 2 -->
+  <div class="ep-card">
+    <div class="ep-header">
+      <div class="ep-num-badge">ح ٢</div>
+      <div class="ep-title-text">الوصية</div>
+    </div>
+    <div class="ep-body">
+      <div class="ep-lesson">
+        <div class="ep-lesson-label">💡 الدرس التجاري</div>
+        <div class="ep-lesson-text">الميراث مسؤولية لا امتياز</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">البيت الهادئ</div>
+        <div class="scene-desc">سلطان يصل. البيت هادئ، العزاء انتهى. يدخل ويلاقي حصة وحدها في المجلس. كرسي سلمان فارغ بجانبها. لا كلام — دموع بصمت.</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">اجتماع الوصية</div>
+        <div class="scene-desc">بعد يومين — سعد يقرأ الوصية. ٧٠ مليار ريال. كل شيء لسلطان.</div>
+        <div class="dialogue">في شيء ثاني — في شي لازم تعرفه عن نفسك</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">مشهد الاعتراف</div>
+        <div class="scene-desc">حصة تحكيله قصته كاملة — والديه الحقيقيين، الحادث، قرار سلمان. سلطان يسمع بصمت كامل ثم يخرج بهدوء.</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">المشهد الأقوى</div>
+        <div class="scene-desc">في الليل — سلطان يمشي وحده في المسار الرياضي بالرياض. سماعاته في أذنيه لكن لا موسيقى. خطواته ثقيلة. يتوقف فجأة في منتصف المسار — يجلس على الأرض، يمسك ركبتيه، ينظر للسماء. صمت طويل.</div>
+        <div class="scene-desc">يفتح دفتره ويكتب ببطء وهو لا يزال جالساً على الأرض:</div>
+        <div class="dialogue">فقدت والدي مرتين — مرة وأنا لا أعرفه، ومرة وأنا لم أودعه</div>
+        <div class="scene-desc">يغلق الدفتر. يقوم. يكمل المشي.</div>
+      </div>
+        <div class="dialogue">أنا ما آخذ شيء من هذا المال</div>
+        <div class="dialogue">سلمان كان يعرف إنك راح تقول هذا</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EP 3 -->
+  <div class="ep-card">
+    <div class="ep-header">
+      <div class="ep-num-badge">ح ٣</div>
+      <div class="ep-title-text">الإلهام</div>
+    </div>
+    <div class="ep-body">
+      <div class="ep-lesson">
+        <div class="ep-lesson-label">💡 الدرس التجاري</div>
+        <div class="ep-lesson-text">Organizational Audit: افهم المنظومة قبل ما تقودها</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">المشي في الرياض</div>
+        <div class="scene-desc">سلطان يمشي وحده في شوارع الرياض ليلاً. المدينة تتنفس حوله. يفتح دفتره ويقرأ كلمة كتبها سلمان يوماً:</div>
+        <div class="dialogue">يا سلطان، الفلوس ما تبني إمبراطورية — الناس الصح هم اللي يبنونها</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">دفتر سلمان</div>
+        <div class="scene-desc">سلطان يسأل حصة سؤالاً واحداً. تفتح له دفتر سلمان القديم — قائمة أحلام بخط يده.</div>
+        <div class="dialogue">إيش كان يحلم والدي للشركة؟</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">الدرس التجاري</div>
+        <div class="dialogue">الشركة الحين تمشي على الجهاز — مو على الروح. أبي أفهم الجهاز قبل ما أغير الروح</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">مشهد الخطة</div>
+        <div class="scene-desc">غرفة سلطان تتحول لمكتب محقق — صور، ملاحظات، خيوط، أسماء على الجدران.</div>
+        <div class="dialogue">سأدخل الشركة كموظف عادي. لا أحد يعرف إلا أنت</div>
+        <div class="dialogue">سلمان كان يقول إنك ستفعل شيئاً كهذا يوماً ما</div>
+      </div>
+      <div class="scene">
+        <div class="friends-tag">العيون الثلاثة</div>
+        <div class="scene-name">المكالمة السرية — منتصف الليل</div>
+        <div class="location-tag">📍 غرفة سلطان — بعد اجتماع سعد وحصة</div>
+        <div class="scene-desc">سلطان يفتح الجهاز. ثلاث نوافذ — ثلاثة وجوه على الشاشة.</div>
+        <div class="sp sp-jordan">Jordan — سان فرانسيسكو</div>
+        <div class="dialogue">Sultan, you look terrible. Did someone die?</div>
+        <div class="sp sp-sultan">سلطان</div>
+        <div class="dialogue">والدي توفى. والشركة اللي بناها في خطر — أحتاج عيون أثق فيها من الداخل</div>
+        <div class="sp sp-alexei">Alexei — موسكو</div>
+        <div class="dialogue">You want us to spy?</div>
+        <div class="sp sp-sultan">سلطان</div>
+        <div class="dialogue">لا. أبي تطورون الشركة وتكشفون من يدمرها — من الداخل. ثلاثة أقسام، ثلاثة أشخاص، صفر أخطاء</div>
+        <div class="sp sp-minjun">Min-jun — سيول</div>
+        <div class="dialogue">One condition — if I find a critical system vulnerability, I fix it first, report later.</div>
+        <div class="sp sp-jordan">Jordan</div>
+        <div class="dialogue">So we're the Trojan Horse and you're already inside the walls? Smart.</div>
+        <div class="reveal">
+          <div class="reveal-label">🎬 لقطة درامية</div>
+          <div class="reveal-text">ثلاثة وجوه على الشاشة يومئون بصمت. سلطان يغلق الجهاز. يكتب في دفتره ثلاثة أسماء — ويرسم سهماً يوصلها لاسم في المنتصف: <strong style="color:var(--gold)">سلطان</strong></div>
+        </div>
+      </div>
+      <div class="scene">
+        <div class="friends-tag">العيون الثلاثة</div>
+        <div class="scene-name">حصة توقع التعيينات</div>
+        <div class="location-tag">📍 مكتب سعد — اليوم التالي</div>
+        <div class="scene-desc">سلطان يضع أمام حصة وسعد ثلاثة ملفات. سعد يتصفحها.</div>
+        <div class="sp sp-saad">سعد</div>
+        <div class="dialogue">Jordan Mitchell... Min-jun Lee... Alexei Volkov. سيرهم الذاتية أقوى من نصف الإدارة</div>
+        <div class="sp sp-hessa">حصة — تمسك القلم قبل التوقيع</div>
+        <div class="dialogue">سلمان كان يقول إن أخطر شيء في البزنس هو الثقة العمياء — حتى بالأصدقاء</div>
+        <div class="sp sp-sultan">سلطان</div>
+        <div class="dialogue">أنا ما أثق فيهم لأنهم أصدقائي. أثق فيهم لأني رأيتهم يختارون الصح وهم عندهم خيار آخر</div>
+        <div class="scene-desc">حصة توقع.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EP 4 -->
+  <div class="ep-card">
+    <div class="ep-header">
+      <div class="ep-num-badge">ح ٤</div>
+      <div class="ep-title-text">الصفر</div>
+    </div>
+    <div class="ep-body">
+      <div class="ep-lesson">
+        <div class="ep-lesson-label">💡 الدرس التجاري</div>
+        <div class="ep-lesson-text">كيف تقرأ ثقافة الشركة من أول يوم</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">أول يوم — المفارقة</div>
+        <div class="scene-desc">BYD بيضاء بسيطة، ملابس كاجوال، CV فارغ من الخبرة. صاحب ٧٠ مليار يدخل بأدنى راتب.</div>
+        <div class="dialogue">ليش ما عندك خبرة؟</div>
+        <div class="dialogue">لأني كنت أتعلم. والفرق بين اللي يتعلم واللي يشتغل — إن اللي يتعلم يجي لك بأفكار جديدة</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">الملاحظات الأولى</div>
+        <div class="scene-desc">موظفون متأخرون، اجتماعات بلا قرارات، طاقة منخفضة، كلام كثير وكتابة قليلة.</div>
+        <div class="dialogue">ثقافة الشركة تبدأ من الصباح — أول ساعة في اليوم تحكيلك كل شيء</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">أول لقاء بفراج</div>
+        <div class="scene-desc">سلطان يشوف فراج من بعيد. يمشي بثقة، الكل يفسح له الطريق، ابتسامة لا تصل لعيونه.</div>
+        <div class="dialogue">يكتب اسمه في الدفتر — علامة استفهام</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EP 5 -->
+  <div class="ep-card">
+    <div class="ep-header">
+      <div class="ep-num-badge">ح ٥</div>
+      <div class="ep-title-text">الجروح الخفية</div>
+    </div>
+    <div class="ep-body">
+      <div class="ep-lesson">
+        <div class="ep-lesson-label">💡 الدرس التجاري</div>
+        <div class="ep-lesson-text">المحسوبية وسرقة الأفكار تقتلان الإبداع المؤسسي</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">الشخصيات الجديدة</div>
+        <div class="scene-desc">خالد: يشتغل بجد لكن ما يُرى. نورة: طموحة تصطدم بسقف زجاجي. أبو فيصل: يعرف الأسرار لكن يخاف.</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">درس المحسوبية</div>
+        <div class="scene-desc">خالد يشرح كيف توزع المشاريع — مو على الكفاءة، على المعرفة الشخصية.</div>
+        <div class="dialogue">Nepotism يكلف الشركات أكثر من أي خسارة مالية</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">درس سرقة الأفكار</div>
+        <div class="scene-desc">نورة تعرض فكرة تُرفض — مديرها يأخذها بعد أسبوع ويقدمها باسمه.</div>
+        <div class="dialogue">سرقة الأفكار داخل الشركات — أخطر من سرقة الأموال، لأنها تقتل الإبداع</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">مشهد أبو فيصل</div>
+        <div class="dialogue">أيام سلمان — كل موظف كان يحس إن الشركة شركته</div>
+        <div class="dialogue">ليش تبي تنتقل؟ — لأني أحب الأرقام</div>
+      </div>
+      <div class="scene">
+        <div class="friends-tag">العيون الثلاثة</div>
+        <div class="scene-name">الدخول الثلاثي — نفس الصباح</div>
+        <div class="location-tag">📍 مدخل الشركة — الصباح الباكر</div>
+        <div class="scene-desc">ثلاثة أشخاص يدخلون الشركة من مداخل مختلفة في نفس الصباح. لا ينظرون لبعض. كأنهم لا يعرفون بعضهم. سلطان يراهم من بعيد واحداً واحداً — يكمل مشيه ويخفي ابتسامته.</div>
+      </div>
+      <div class="scene">
+        <div class="friends-tag">العيون الثلاثة</div>
+        <div class="scene-name">Min-jun — أول اكتشاف في قسم التقنية</div>
+        <div class="scene-desc">في أول يوم — Min-jun يجلس أمام شاشته بصمت تام. الكل يتكلم ويضحك. هو لا يلتفت. بعد ساعتين يكتب ملاحظة واحدة في دفتر صغير.</div>
+        <div class="tension">
+          <div class="tension-label">🔴 أول خيط</div>
+          <div class="tension-text">النظام يسجل كل معاملة مرتين بفارق دقيقتان و٣٧ ثانية تماماً — هذا ليس خطأ تقنياً. هذا عمد. بُني هذا منذ ١٨ شهراً.</div>
+        </div>
+      </div>
+      <div class="scene">
+        <div class="friends-tag">العيون الثلاثة</div>
+        <div class="scene-name">Alexei — أول خيط في المالية</div>
+        <div class="scene-desc">Alexei يطلب ملفات السنوات الثلاث الماضية كاملة. المحاسب يضحك مندهشاً.</div>
+        <div class="sp sp-alexei">Alexei — بدون أن يرفع رأسه</div>
+        <div class="dialogue">Start with page one.</div>
+        <div class="tension">
+          <div class="tension-label">🔴 الخيط المالي</div>
+          <div class="tension-text">رقم مخصص لـ "مصاريف تشغيلية" يتكرر بنفس القيمة كل ٩٠ يوماً تماماً — كأنه راتب سري لجهة مجهولة.</div>
+        </div>
+      </div>
+      <div class="scene">
+        <div class="friends-tag">العيون الثلاثة</div>
+        <div class="scene-name">المشهد الكوميدي — سلطان وJordan في الممر</div>
+        <div class="scene-desc">سلطان يمشي حاملاً ملفات. Jordan يأتي من الاتجاه المعاكس. يصطدمان. الملفات تسقط.</div>
+        <div class="sp sp-jordan">Jordan — بالإنجليزية بصوت عادٍ جداً</div>
+        <div class="dialogue">Watch where you're going, buddy.</div>
+        <div class="sp sp-sultan">سلطان — بالعربي</div>
+        <div class="dialogue">آسف — جديد هنا</div>
+        <div class="reveal">
+          <div class="reveal-label">🎬 لقطة كوميدية</div>
+          <div class="reveal-text">يوسف يمر ويقول لسلطان: "هذا المستشار الجديد — الأمريكي. شاطر." سلطان ينحني يجمع الملفات ويخفي ابتسامته.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EP 6 -->
+  <div class="ep-card">
+    <div class="ep-header">
+      <div class="ep-num-badge">ح ٦</div>
+      <div class="ep-title-text">الاستثمار</div>
+    </div>
+    <div class="ep-body">
+      <div class="ep-lesson">
+        <div class="ep-lesson-label">💡 الدرس التجاري</div>
+        <div class="ep-lesson-text">أساسيات تقييم الاستثمار: السوق، المخاطر، نقطة التعادل، استراتيجية الخروج</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">الانتقال لقسم الاستثمار</div>
+        <div class="scene-desc">سلطان يدخل قسم الاستثمار لأول مرة. مكاتب هادئة، ملفات ضخمة، شاشات أرقام. يوسف — مدير القسم — يرفع رأسه وينظر إليه بهدوء.</div>
+        <div class="sp" style="color:#80C8A0">يوسف</div>
+        <div class="dialogue">الموظف الجديد؟</div>
+        <div class="sp sp-sultan">سلطان</div>
+        <div class="dialogue">نعم. طلبت الانتقال لهنا</div>
+        <div class="sp" style="color:#80C8A0">يوسف — يعطيه ملفاً سميكاً</div>
+        <div class="dialogue">حللّه وأعطني رأيك بكرة الصبح. إذا جبت شيء مفيد نكمل الحديث، وإذا ما جبت — ارجع لقسمك</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">سلطان يسهر الليل كاملاً</div>
+        <div class="scene-desc">سلطان يجلس في شقته البسيطة. الملف أمامه. يبدأ بالقراءة — ثم يفتح جهازه ويبدأ التحليل. الساعة تمشي. الفجر يقترب. عشرون صفحة من العمل.</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">التقرير يصدم يوسف</div>
+        <div class="scene-desc">صباح اليوم التالي — يوسف يقرأ تحليل سلطان بصمت كامل. وجهه لا يتحرك. يقرأ مرة ثانية. ثم يرفع رأسه.</div>
+        <div class="sp" style="color:#80C8A0">يوسف</div>
+        <div class="dialogue">من وين تعلمت هذا؟</div>
+        <div class="sp sp-sultan">سلطان</div>
+        <div class="dialogue">من القراءة</div>
+        <div class="sp" style="color:#80C8A0">يوسف — يضع الورقة ببطء</div>
+        <div class="dialogue">كل محللينا هنا درسوا في أفضل الجامعات — ولا واحد منهم جاءني بهذا المستوى</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">الدرس التجاري — تقييم الاستثمار بالتفصيل</div>
+        <div class="scene-desc">يوسف يجلس مع سلطان ويفتح الملف معه. يشرح سلطان منهجيته — وعبر الحوار يظهر الدرس للمشاهد.</div>
+        <div class="sp sp-sultan">سلطان</div>
+        <div class="dialogue">أي مشروع قبل ما أحكم عليه أسأل أربعة أسئلة: كم حجم السوق الحقيقي مو المتوقع؟ ما هي المخاطر اللي ما أحد يتكلم عنها؟ متى تصل لنقطة التعادل؟ وكيف تخرج إذا ما نجح؟</div>
+        <div class="sp" style="color:#80C8A0">يوسف</div>
+        <div class="dialogue">وإذا ما عندك إجابات؟</div>
+        <div class="sp sp-sultan">سلطان</div>
+        <div class="dialogue">إذا ما عندك إجابات — ما عندك مشروع. عندك أمنية</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">يوسف يكشف جرحاً قديماً</div>
+        <div class="scene-desc">يوسف ينظر من النافذة ويقول بهدوء — كأنه يتكلم مع نفسه أكثر من سلطان.</div>
+        <div class="sp" style="color:#80C8A0">يوسف</div>
+        <div class="dialogue">أنا في هذا القسم منذ تسع سنوات. قدمت مشاريع ممتازة — كلها رُفضت. ومشاريع ضعيفة — كلها قُبلت. في البداية حسبت إنه خطأ. الحين أعرف إنه قرار</div>
+        <div class="sp sp-sultan">سلطان — يسمع بعناية ويكتب في دفتره</div>
+        <div class="dialogue">من يقرر؟</div>
+        <div class="sp" style="color:#80C8A0">يوسف — يتوقف ثم يغير الموضوع</div>
+        <div class="dialogue">عندي مشروع رفضته الإدارة ثلاث مرات. أبي رأيك فيه</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">أول ذكر لكراج</div>
+        <div class="scene-desc">يوسف يذكر أن شباباً قدموا أفكاراً للشركة من مسرع أعمال. سلطان يسأل باهتمام.</div>
+        <div class="sp sp-sultan">سلطان</div>
+        <div class="dialogue">أي مسرع؟</div>
+        <div class="sp" style="color:#80C8A0">يوسف</div>
+        <div class="dialogue">كراج — ما تعرفه؟</div>
+        <div class="scene-desc">سلطان يبتسم في سره — يعرفه جيداً من أمريكا.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EP 7 -->
+  <div class="ep-card">
+    <div class="ep-header">
+      <div class="ep-num-badge">ح ٧</div>
+      <div class="ep-title-text">المقاومة</div>
+    </div>
+    <div class="ep-body">
+      <div class="ep-lesson">
+        <div class="ep-lesson-label">💡 الدرس التجاري</div>
+        <div class="ep-lesson-text">Storytelling في الأعمال: القصة تبيع ما تعجز عنه الأرقام</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">درس Storytelling</div>
+        <div class="dialogue">الأرقام تقنع العقل — لكن القصة تقنع القرار</div>
+        <div class="scene-desc">ابدأ بالمشكلة لا بالحل · اربط بتوجهات رؤية ٢٠٣٠ · قدم سيناريوهات لا رقماً واحداً.</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">في الاجتماع</div>
+        <div class="scene-desc">سلطان يقدم العرض. الحضور يصدمون بجودته. فراج يرفض.</div>
+        <div class="dialogue">ما يتناسب مع توجهات الشركة الحالية</div>
+        <div class="dialogue">فراج عنده صفقة مع الشركة المنافسة — هذا المشروع يضرها</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">مبادرات هيئة الاتصالات والفضاء</div>
+        <div class="dialogue">الدولة تدعم — لكن داخل الشركة لا أحد يعرف أو يريد أن يعرف</div>
+      </div>
+      <div class="scene">
+        <div class="friends-tag">العيون الثلاثة</div>
+        <div class="scene-name">الاجتماع السري — قصر سلطان</div>
+        <div class="location-tag">📍 قصر سلطان — الرياض — منتصف الليل</div>
+        <div class="scene-desc">ثلاث سيارات تصل في توقيتات مختلفة من مداخل جانبية. يجتمعون في غرفة العمل — جدرانها مغطاة بالملاحظات والخرائط والأسماء. على الطاولة قهوة وأرقام.</div>
+        <div class="sp sp-jordan">Jordan — يفتح جهازه</div>
+        <div class="dialogue">Bad news first or worse news?</div>
+        <div class="sp sp-sultan">سلطان</div>
+        <div class="dialogue">الأسوأ</div>
+        <div class="sp sp-alexei">Alexei</div>
+        <div class="dialogue">Payments going out every 90 days. Same amount. No invoice, no contract, no recipient — just a code: MT-07. Three years. Forty-eight million.</div>
+        <div class="scene-desc">صمت تام في الغرفة.</div>
+        <div class="sp sp-minjun">Min-jun</div>
+        <div class="dialogue">The system has a ghost layer. Someone built it eighteen months ago — took months of work. This isn't an outsider. Someone who knows the architecture from inside.</div>
+        <div class="tension">
+          <div class="tension-label">⚡ توتر درامي</div>
+          <div class="tension-text">سلطان ينظر من النافذة — يفكر بيوسف.</div>
+        </div>
+        <div class="sp sp-jordan">Jordan</div>
+        <div class="dialogue">The losing investments all benefit one company — "Majd Al-Khaleej Trading". Shell company. Real ownership unknown. But Sultan — whoever runs this knew your father's business inside out. This is someone who was trusted.</div>
+        <div class="sp sp-sultan">سلطان — بعد صمت — يكتب في دفتره</div>
+        <div class="dialogue">لا أحد يتحرك. لا أحد يكشف شيء. نجمع كل الأدلة — حتى الاجتماع السنوي</div>
+        <div class="sp sp-jordan">Jordan</div>
+        <div class="dialogue">That's two months. A lot can disappear in two months.</div>
+        <div class="sp sp-sultan">سلطان</div>
+        <div class="dialogue">ولهذا أنتم هنا</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EP 8 -->
+  <div class="ep-card">
+    <div class="ep-header">
+      <div class="ep-num-badge">ح ٨</div>
+      <div class="ep-title-text">الستارت آب</div>
+    </div>
+    <div class="ep-body">
+      <div class="ep-lesson">
+        <div class="ep-lesson-label">💡 الدرس التجاري</div>
+        <div class="ep-lesson-text">كراج والمبادرات الحكومية — الفرص المخفية في متناول الجميع</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">محمد وليلى</div>
+        <div class="scene-desc">محمد: ٢٣ سنة، يحمل فكرة تغير قطاعاً لكن ما يعرف كيف يقنع. ليلى: تقنية بارعة تبني المنتج بعيونها المغمضة.</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">زيارة كراج</div>
+        <div class="dialogue">مسرع الأعمال مو بس مكان، هو شبكة وتسريع للتفكير</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">درس المبادرات الحكومية</div>
+        <div class="scene-desc">منشآت · صندوق ريادة الأعمال · هيئة الاتصالات والفضاء · SVC وVision VC · بنك التنمية الاجتماعية.</div>
+        <div class="dialogue">كل هذا موجود وما كنا نعرف؟</div>
+        <div class="dialogue">الفرصة موجودة دايماً — النقص في الوعي مو في الإمكانية</div>
+      </div>
+      <div class="scene">
+        <div class="friends-tag">العيون الثلاثة</div>
+        <div class="scene-name">ذهول الأصدقاء من منظومة الدعم السعودية</div>
+        <div class="scene-desc">سلطان يشرح لمحمد وليلى المبادرات — والأصدقاء الثلاثة حاضرون كمستشارين في نفس الاجتماع. Jordan يستمع ووجهه يتحول من الاهتمام إلى الدهشة.</div>
+        <div class="sp sp-jordan">Jordan</div>
+        <div class="dialogue">Wait — so the government funds the idea, provides the accelerator, connects you to investors, and gives you legal support... all for free?</div>
+        <div class="sp sp-sultan">سلطان</div>
+        <div class="dialogue">نعم. ولأغلب الشباب لا يعرفون هذا</div>
+        <div class="sp sp-jordan">Jordan — يضحك ويهز رأسه</div>
+        <div class="dialogue">Wallah — if I were Saudi, I'd launch a new startup every single year. Every. Single. Year.</div>
+        <div class="sp sp-minjun">Min-jun — بجدية</div>
+        <div class="dialogue">In Korea we have support programs too. But not like this. This is... serious infrastructure.</div>
+        <div class="sp sp-alexei">Alexei — يقلب ورقة المبادرات</div>
+        <div class="dialogue">In Russia you pay the government. Here the government pays you. Interesting country.</div>
+        <div class="scene-desc">محمد وليلى ينظران لبعض — كأنهما يدركان للمرة الأولى حجم ما يملكانه.</div>
+        <div class="reveal">
+          <div class="reveal-label">💡 رسالة للمشاهد</div>
+          <div class="reveal-text">ثلاثة من ثلاث دول مختلفة يذهلون من منظومة الدعم السعودية — بينما كثير من الشباب السعودي لا يعرف أنها موجودة.</div>
+        </div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">درس الـ Pitch</div>
+        <div class="scene-desc">Pitch Deck احترافي · الفرق بين MVP والمنتج الكامل · Product-Market Fit · تحديد Valuation.</div>
+        <div class="dialogue">ليش تساعدنا؟ إيش تاخذ؟</div>
+        <div class="dialogue">أنا أتعلم منكم أكثر ما تتعلمون مني</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EP 9 -->
+  <div class="ep-card">
+    <div class="ep-header">
+      <div class="ep-num-badge">ح ٩</div>
+      <div class="ep-title-text">الأقنعة</div>
+    </div>
+    <div class="ep-body">
+      <div class="ep-lesson">
+        <div class="ep-lesson-label">💡 الدرس التجاري</div>
+        <div class="ep-lesson-text">أنواع المستثمرين وكيف تحمي Equity شركتك</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">أبو ماجد — المستثمر العقاري</div>
+        <div class="dialogue">هذا كله أفكار فاضية — ليش ما تشترون عقار؟</div>
+        <div class="scene-desc">المستثمر الذي لا يفهم القطاع لا يستطيع تقييم الفرصة.</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">شركة الاستثمار — المستثمر الجشع</div>
+        <div class="dialogue">نبي ٦٠٪ من الشركة</div>
+        <div class="dialogue">اللي يطلب ٦٠٪ في البداية — لا يؤمن بك، يريد يشتريك</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">سارة — المستثمرة الذكية</div>
+        <div class="dialogue">من هو عميلكم الأول الذي دفع؟ كم تكلفكم اكتساب كل مستخدم؟</div>
+        <div class="dialogue">هذا ما أبحث عنه — فريق يعرف أرقامه</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">الانتقام الصامت</div>
+        <div class="scene-desc">شركة محمد وليلى تحقق ٥٠ مليون ريال تقييم. أبو ماجد يقرأ الخبر في الجريدة ويرميها.</div>
+        <div class="dialogue">بعض المستثمرين يرفضون اليوم ويتصلون غداً — لما نجحت بدونهم الورقة صارت بيدك</div>
+      </div>
+      <div class="scene">
+        <div class="friends-tag">العيون الثلاثة</div>
+        <div class="scene-name">فراج يشك في الثلاثة</div>
+        <div class="location-tag">📍 مكتب فراج</div>
+        <div class="sp sp-faraj">فراج — لمساعده</div>
+        <div class="dialogue">ثلاثة مستشارين دوليين جاؤوا في نفس الأسبوع بتوقيع حصة. الأرملة ما كانت تتدخل في أي قرار — لماذا الآن؟ ابحث عن أي علاقة تربطهم ببعض</div>
+        <div class="tension">
+          <div class="tension-label">🔴 الخطر يقترب</div>
+          <div class="tension-text">المساعد يجد صورة قديمة من حفل تخرج Harvard — سلطان والثلاثة في نفس الصورة. لكن سلطان في الخلفية بعيد. الخيط لم يكتمل — بعد.</div>
+        </div>
+      </div>
+      <div class="scene">
+        <div class="friends-tag">العيون الثلاثة</div>
+        <div class="scene-name">Alexei يكتشف أن أحداً فتش في أغراضه</div>
+        <div class="scene-desc">Alexei يلاحظ أن أحداً فتش في أغراضه وحرك ملفاته. لا يقول شيئاً — يرتب كل شيء كما كان ويأخذ الأهم إلى مكان آخر.</div>
+        <div class="sp sp-alexei">Alexei — رسالة مشفرة لسلطان</div>
+        <div class="dialogue">Someone searched my office. Two weeks — maximum.</div>
+        <div class="sp sp-sultan">سلطان</div>
+        <div class="dialogue">نحتاج كل شيء جاهزاً قبل ذلك</div>
+      </div>
+      <div class="scene">
+        <div class="friends-tag">العيون الثلاثة</div>
+        <div class="scene-name">Jordan يضغط في الممر</div>
+        <div class="scene-desc">Jordan يصطاد سلطان في الممر — بصوت منخفض جداً.</div>
+        <div class="sp sp-jordan">Jordan</div>
+        <div class="dialogue">I found who MT-07 is. But if you react right now — everything is over.</div>
+        <div class="sp sp-sultan">سلطان — يكمل مشيه بدون أن يتوقف</div>
+        <div class="dialogue">Tonight. Same place.</div>
+        <div class="reveal">
+          <div class="reveal-label">🎬 لقطة تشويقية</div>
+          <div class="reveal-text">Jordan ينظر لظهر سلطان وهو يمشي بهدوء كامل: <em>"This guy has nerves of steel."</em></div>
+        </div>
+      </div>
+  <div class="ep-card">
+    <div class="ep-header">
+      <div class="ep-num-badge">ح ١٠</div>
+      <div class="ep-title-text">الإعداد</div>
+    </div>
+    <div class="ep-body">
+      <div class="ep-lesson">
+        <div class="ep-lesson-label">💡 الدرس التجاري</div>
+        <div class="ep-lesson-text">إعادة الهيكلة بالأرقام وربط الشركة بالمنظومة الوطنية</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">مكتب المحقق — الصورة كاملة</div>
+        <div class="scene-desc">شهر قبل الاجتماع السنوي. Audit Report كامل + قائمة القرارات الخاطئة + خطة إعادة الهيكلة.</div>
+        <div class="dialogue">الشركة ما تنقذها بالعواطف — تنقذها بالأرقام والخطة الواضحة</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">ربط المنظومة الكاملة</div>
+        <div class="scene-desc">هيئة الاتصالات للتقنية · Vision VC للناشئة · منشآت للموردين · صناديق دولية للتوسع.</div>
+        <div class="dialogue">والدي بنى الشركة بمفرده — أنا راح أبنيها مع المنظومة كلها</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">مشهد حصة + النهاية</div>
+        <div class="dialogue">سلمان كان يحلم بهذا اليوم</div>
+        <div class="dialogue">أنا راح أكمل كل شيء كتبه هنا</div>
+        <div class="scene-desc">فراج يكتشف إن في شخص يجمع معلومات. يأمر بالتحقيق.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EP 11 -->
+  <div class="ep-card">
+    <div class="ep-header">
+      <div class="ep-num-badge">ح ١١</div>
+      <div class="ep-title-text">العاصفة</div>
+    </div>
+    <div class="ep-body">
+      <div class="ep-lesson">
+        <div class="ep-lesson-label">💡 الدرس التجاري</div>
+        <div class="ep-lesson-text">الفرق بين القائد والمتسلط: الدليل مقابل الخوف</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">مشهد التهديد</div>
+        <div class="scene-desc">فراج يستدعي سلطان لمكتبه. جلسة ضغط نفسي. سلطان يجلس بهدوء كامل ويجيب بجمل قصيرة.</div>
+        <div class="dialogue">من هو هذا الولد؟</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">درس القائد والمتسلط</div>
+        <div class="dialogue">فراج لما يشك في أحد يدمره قبل ما يثبت شيء</div>
+        <div class="dialogue">هذا هو الفرق بين القائد والمتسلط — القائد يحاسب بالدليل، والمتسلط يحاسب بالخوف</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">نجاح محمد وليلى</div>
+        <div class="scene-desc">٥٠ مليون ريال تقييم. أول ابتسامة حقيقية من سلطان منذ رجع الرياض.</div>
+        <div class="dialogue">المنظومة موجودة — بس تحتاج شخص يوصلها للناس الصح</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">نهاية الحلقة — الصدمة</div>
+        <div class="dialogue">فراج عرف. أحد داخل الشركة أخبره بكل شيء</div>
+        <div class="dialogue">سلطان — يوسف هو من أخبره</div>
+      </div>
+      <div class="scene">
+        <div class="friends-tag">العيون الثلاثة</div>
+        <div class="scene-name">الاجتماع الأخير — كل الأوراق على الطاولة</div>
+        <div class="location-tag">📍 مكتب سعد — منتصف الليل — قبل أسبوع من الاجتماع السنوي</div>
+        <div class="scene-desc">سلطان وسعد والأصدقاء الثلاثة. اللوح الأبيض ممتلئ — كل خيط وكل اسم وكل رقم.</div>
+        <div class="sp sp-alexei">Alexei</div>
+        <div class="dialogue">Final count: forty-eight million in ghost payments. MT-07 belongs to a proxy of Faraj.</div>
+        <div class="sp sp-minjun">Min-jun</div>
+        <div class="dialogue">The ghost system was built eighteen months ago. The login used matches an IT employee who "voluntarily" resigned six months later.</div>
+        <div class="sp sp-jordan">Jordan</div>
+        <div class="dialogue">Every project Faraj approved that failed — directly benefited Majd Al-Khaleej. This isn't incompetence. This is a calculated strategy.</div>
+        <div class="sp sp-sultan">سلطان — يربط الخيوط بخطوط حمراء على اللوح</div>
+        <div class="dialogue">فراج يأخذ من الشركة ويعطي منافسها — وفي نفس الوقت يبدو المدير الكفء أمام مجلس الإدارة. كل خسارة هي ربح له من الاتجاه الثاني</div>
+        <div class="sp sp-jordan">Jordan — يتوقف فجأة</div>
+        <div class="dialogue">Sultan. We've been here three months. Eating shawarma at midnight, pretending we don't know each other in the hallways—</div>
+        <div class="sp sp-sultan">سلطان — يبتسم</div>
+        <div class="dialogue">وماذا تريد؟</div>
+        <div class="sp sp-jordan">Jordan</div>
+        <div class="dialogue">Front row seats when you walk in with that thobe.</div>
+        <div class="sp sp-minjun">Min-jun — بهدوء</div>
+        <div class="dialogue">Your father built something real here, Sultan. Under all the dirt — there's something worth saving.</div>
+        <div class="scene-desc">سلطان يفتح دفتره على الصفحة الأولى. أحلام سلمان مكتوبة بخط يده. الجميع يصمت.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EP 12 -->
+  <div class="ep-card">
+    <div class="ep-header">
+      <div class="ep-num-badge" style="background:var(--gold2)">ح ١٢</div>
+      <div class="ep-title-text" style="color:var(--gold)">سلطان</div>
+    </div>
+    <div class="ep-body">
+      <div class="ep-lesson">
+        <div class="ep-lesson-label">💡 الدرس التجاري</div>
+        <div class="ep-lesson-text">الناس الصح في المكان الصح يصنعون المستحيل</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">المواجهة مع يوسف</div>
+        <div class="dialogue">أنا ما أعرف من أنت — لكن أنا آسف</div>
+        <div class="dialogue">أنت ما خنت الشركة — أنت خفت. لكن الصمت على الظلم — هذي جريمة</div>
+        <div class="dialogue">أنت راح تكون معي — مو ضدي</div>
+      </div>
+      <div class="scene">
+        <div class="friends-tag">العيون الثلاثة</div>
+        <div class="scene-name">الثلاثة يجلسون بين الحضور</div>
+        <div class="location-tag">📍 الدرعية — قبل دخول سلطان</div>
+        <div class="scene-desc">Jordan وMin-jun وAlexei يجلسون في مقاعد مختلفة في القاعة — كل واحد بين مجموعة. يبدون كمستشارين عاديين. لا أحد يعلم.</div>
+        <div class="sp sp-jordan">Jordan — رسالة لسلطان</div>
+        <div class="dialogue">We're in. Faraj is smiling — he has no idea.</div>
+        <div class="sp sp-sultan">سلطان — يرد برسالة واحدة</div>
+        <div class="dialogue">شكراً</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">الاجتماع السنوي — الدرعية</div>
+        <div class="scene-desc">قاعة تاريخية فاخرة. كل موظفي الشركة والمدراء والشركاء. فراج في الصدر بثقة كاملة.</div>
+        <div class="dialogue">بناءً على الوصية، المالك الحقيقي للشركة سيلقي كلمته اليوم</div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">دخول سلطان — من منظور الثلاثة</div>
+        <div class="scene-desc">صوت فيراري. <strong style="color:var(--gold)">ثوب أبيض ناصع وشماغ أحمر.</strong> هادئ، دفتره بيده. فراج يتجمد.</div>
+        <div class="reveal">
+          <div class="reveal-label">🎬 لقطة درامية</div>
+          <div class="reveal-text">Jordan يمسك الكرسي من الإثارة. Min-jun يرفع رأسه ببطء ويراقب وجوه الناس. Alexei يبتسم — ربما للمرة الأولى في المسلسل.</div>
+        </div>
+        <div class="dialogue">والدي بنى هذه الشركة على مبدأ واحد — إن الناس الصح في المكان الصح يصنعون المستحيل</div>
+        <div class="dialogue">كل من يشوف اسمه — مفصول اعتباراً من هذه اللحظة</div>
+      </div>
+      <div class="scene">
+        <div class="friends-tag">العيون الثلاثة</div>
+        <div class="scene-name">اللقاء العلني الأول — أمام الجميع</div>
+        <div class="scene-desc">بعد انتهاء كل شيء. فراج وأتباعه خرجوا. Jordan يقوم ويمشي نحو سلطان. Min-jun وAlexei خلفه. الناس يتابعون.</div>
+        <div class="sp sp-jordan">Jordan — بصوت عالٍ أمام الجميع</div>
+        <div class="dialogue">Mr. Sultan. It was an honor working for your company.</div>
+        <div class="sp sp-sultan">سلطان</div>
+        <div class="dialogue">الشرف لي — وهذا مجرد البداية</div>
+        <div class="reveal">
+          <div class="reveal-label">🎬 اللقطة الأخيرة للثلاثة</div>
+          <div class="reveal-text">ثلاثة أصدقاء من ثلاث قارات يقفون في قاعة تاريخية في الدرعية. ثلاثة أشهر في الظل — انتهت.</div>
+        </div>
+      </div>
+      <div class="scene">
+        <div class="scene-name">المشهد الختامي — مكتب الأب</div>
+        <div class="location-tag">📍 مكتب سلمان — برج زجاجي في الرياض — آخر الليل</div>
+        <div class="scene-desc">سلطان يدخل مكتب والده للمرة الأولى وحده. المكتب زجاجي بالكامل في أعلى برج بالرياض — الرياض تتلألأ في الأسفل، أضواؤها تمتد للأفق.</div>
+        <div class="scene-desc">يجلس على كرسي سلمان ببطء. يضع يديه على المكتب. يغمض عينيه لثوانٍ. ثم يفتح دفتر سلمان القديم للمرة الأخيرة — آخر صفحة لم يقرأها.</div>
+        <div class="dialogue">سلطان، لو قرأت هذا يوم ما — اعرف إني كنت أعرف إنك ستصل لهنا. لكن في شيء لا تعرفه بعد</div>
+        <div class="scene-desc">سلطان يتوقف عن القراءة. يرفع رأسه وينظر للرياض من خلف الزجاج — المدينة التي بناها والده فيها إمبراطوريته، والمدينة التي سيبني فيها هو ما هو أكبر.</div>
+        <div class="scene-desc">الكاميرا تبتعد ببطء من خارج الزجاج — سلطان يصغر في الإطار وأضواء الرياض تكبر حوله.</div>
+        <div class="scene-desc" style="color:var(--gold);font-weight:700;margin-top:12px;text-align:center;">الموسم الثاني — قريباً</div>
+      </div>
+
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════ WHY NOW ══════════════ -->
+<section>
+  <div class="section-label">لماذا الآن</div>
+  <h2>لماذا <span>SULTAN</span> الآن؟</h2>
+  <div class="section-rule"></div>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">١٦+</div><div class="stat-label">فئة عمرية واسعة</div></div>
+    <div class="stat"><div class="stat-num">٠</div><div class="stat-label">منافس مباشر</div></div>
+    <div class="stat"><div class="stat-num">٢٠٣٠</div><div class="stat-label">جيل رؤية</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════ PRODUCTION ══════════════ -->
+<section>
+  <div class="section-label">الإنتاج</div>
+  <h2>مواصفات <span>الإنتاج</span></h2>
+  <div class="section-rule"></div>
+  <table class="info-table">
+    <tr><td>جودة التصوير</td><td class="hl">4K سينمائي — Netflix Standards</td></tr>
+    <tr><td>الموسيقى</td><td>أوركسترالية عصرية بلمسات عربية</td></tr>
+    <tr><td>مواقع التصوير</td><td>الرياض · الدرعية · سان فرانسيسكو</td></tr>
+    <tr><td>الفريق</td><td>كتّاب سيناريو + مستشارون تجاريون + مخرج سينمائي</td></tr>
+    <tr><td>التوسع</td><td class="hl">Podcast · كتاب · Community · موسم ٢ و٣</td></tr>
+  </table>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════ MARKETING ══════════════ -->
+<section>
+  <div class="section-label">التسويق</div>
+  <h2>القيمة <span>التسويقية</span></h2>
+  <div class="section-rule"></div>
+  <div class="mkt-grid">
+    <div class="mkt-row"><div class="mkt-icon">📺</div><div class="mkt-info"><div class="mkt-title">فراغ سوقي حقيقي</div><div class="mkt-text">لا يوجد محتوى يخاطب التاجر الشاب بعمق ودراما حقيقية</div></div></div>
+    <div class="mkt-row"><div class="mkt-icon">📚</div><div class="mkt-info"><div class="mkt-title">محتوى تعليمي</div><div class="mkt-text">كل حلقة فيها درس تجاري حقيقي قابل للمشاركة</div></div></div>
+    <div class="mkt-row"><div class="mkt-icon">🤝</div><div class="mkt-info"><div class="mkt-title">شراكات استراتيجية</div><div class="mkt-text">كراج · منشآت · هيئة الاتصالات · صناديق الاستثمار</div></div></div>
+    <div class="mkt-row"><div class="mkt-icon">🌍</div><div class="mkt-info"><div class="mkt-title">قابلية التوسع</div><div class="mkt-text">من السعودية للعالم — هوية عالمية بجذور محلية</div></div></div>
+    <div class="mkt-row"><div class="mkt-icon">💡</div><div class="mkt-info"><div class="mkt-title">شرارة التغيير</div><div class="mkt-text">أول مسلسل سعودي يغير تفكير جيل كامل في التجارة</div></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════ CLOSING ══════════════ -->
+<div class="closing">
+  <div class="closing-bg"></div>
+  <div class="closing-overlay"></div>
+  <div class="closing-content">
+    <div class="closing-title">SULTAN</div>
+    <div class="closing-sub">الناس الصح في المكان الصح يصنعون المستحيل</div>
+    <div style="margin-top:20px;font-size:14px;color:var(--muted);">للكاتب: <span style="color:var(--gold);font-weight:600;">عادل الرسلاني</span></div>
+    <div class="closing-s2">الموسم الثاني — قريباً</div>
+  </div>
+</div>
+
+<a class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ العودة للأعلى</a>
+
+</body>
+</html>
